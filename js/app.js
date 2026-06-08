@@ -3,6 +3,7 @@ const btnCuadrado = document.getElementById("btn");
 const resultadoCuadrado = document.getElementById("resultado");
 
 const elevarArrayAlCuadrado = (arrayNumeros) => arrayNumeros.map(n => n * n);
+
 //const elevarArrayAlCuadrado = (arrayNumeros) => {
     //let resultado = []; 
     //for (let i = 0; i < arrayNumeros.length; i++) {
@@ -13,22 +14,22 @@ const elevarArrayAlCuadrado = (arrayNumeros) => arrayNumeros.map(n => n * n);
 
 btnCuadrado.addEventListener("click", () => {
     const valorInput = inputArray.value; 
-
-    if (valorInput === "") {
-        resultadoCuadrado.textContent = "Por favor, ingrese números separados por comas.";
-        return;
-    }
+    let textoResultado = ""; 
     
-    const arrayOriginal = valorInput.split(",").map(Number);
-    //const arrayOriginal = valorInput.split(",").map(item => Number(item.trim()));
+    if (valorInput === "") {
+        textoResultado = "Por favor, ingrese números separados por comas.";
+    } else {
+        const arrayOriginal = valorInput.split(",").map(Number);
 
-    if (arrayOriginal.some(isNaN)) {
-        resultadoCuadrado.textContent = "Error: uno o varios elementos no son números.";
-        return;
+        if (arrayOriginal.some(isNaN)) {
+            textoResultado = "Error: uno o varios elementos no son números.";
+        } else {
+            const arrayResultado = elevarArrayAlCuadrado(arrayOriginal);
+            textoResultado = `[ ${arrayResultado.join(", ")} ]`;
+        }
     }
-
-    const arrayResultado = elevarArrayAlCuadrado(arrayOriginal);
-
-    resultadoCuadrado.textContent = `[ ${arrayResultado.join(", ")} ]`;
+  
+    resultadoCuadrado.textContent = textoResultado;
 });
+
 
